@@ -1,10 +1,10 @@
-global.appLogs = global.appLogs || [];
+globalThis.appLogs = globalThis.appLogs || [];
 
 function logMessage(msg) {
   console.log(msg);
-  global.appLogs.push({ timestamp: new Date().toISOString(), message: msg });
-  if (global.appLogs.length > 200) {
-    global.appLogs.shift();
+  globalThis.appLogs.push({ timestamp: new Date().toISOString(), message: msg });
+  if (globalThis.appLogs.length > 200) {
+    globalThis.appLogs.shift();
   }
 }
 
