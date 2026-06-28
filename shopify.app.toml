@@ -1,7 +1,7 @@
 # Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
 
 client_id = "4ee17a774b523ee6171dee0ddb9d4d60"
-application_url = "https://example.com"
+application_url = "https://zip-cost-estimator.onrender.com"
 embedded = true
 name = "zip cost estimator"
 
@@ -45,7 +45,7 @@ api_version = "2026-07"
   topics = [ "app/scopes_update" ]
 
 [auth]
-redirect_urls = [ "https://example.com/api/auth" ]
+redirect_urls = [ "https://zip-cost-estimator.onrender.com/api/auth" ]
 
 [app_proxy]
 url = "/api/check-price"
