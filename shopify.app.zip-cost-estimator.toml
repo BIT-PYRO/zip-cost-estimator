@@ -2,11 +2,12 @@
 
 client_id = "e89ffc8a4c95dbed5c82390ee9dd70ba"
 name = "zip cost estimator"
-application_url = "https://example.com"
+application_url = "https://zip-cost-estimator.onrender.com"
 embedded = true
 
 [build]
 automatically_update_urls_on_dev = true
+include_config_on_deploy = true
 
 [webhooks]
 api_version = "2026-07"
@@ -16,9 +17,9 @@ api_version = "2026-07"
 scopes = "write_metaobject_definitions,write_metaobjects,write_products"
 
 [auth]
-redirect_urls = [ "https://example.com/api/auth" ]
+redirect_urls = [ "https://zip-cost-estimator.onrender.com/api/auth" ]
 
 [app_proxy]
-url = "https://example.com/api/check-price"
+url = "https://zip-cost-estimator.onrender.com/api/check-price"
 subpath = "zip-price-checker"
 prefix = "apps"

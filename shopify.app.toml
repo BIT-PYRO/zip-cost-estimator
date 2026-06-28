@@ -48,7 +48,7 @@ api_version = "2026-07"
 redirect_urls = [ "https://zip-cost-estimator.onrender.com/api/auth" ]
 
 [app_proxy]
-url = "/api/check-price"
+url = "https://zip-cost-estimator.onrender.com/api/check-price"
 subpath = "zip-price-checker"
 prefix = "apps"
 
