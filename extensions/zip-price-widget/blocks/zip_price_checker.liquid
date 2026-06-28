@@ -1,0 +1,45 @@
+<div class="zip-widget" 
+     id="zip-widget-container"
+     data-product-id="{{ product.id }}"
+     data-variant-id="{{ product.selected_or_first_available_variant.id }}">
+
+  <label for="zip-input" class="zip-widget__label">Enter ZIP Code</label>
+
+  <div class="zip-widget__input-group">
+    <input
+      id="zip-input"
+      type="text"
+      placeholder="Enter ZIP Code"
+      class="zip-widget__input"
+      aria-label="ZIP Code Input"
+      aria-required="true">
+
+    <button id="check-price-btn" class="zip-widget__button">
+      Check Price
+    </button>
+  </div>
+
+  <div id="zip-loading-message" class="zip-widget__status-message zip-widget__loading" style="display: none;" role="status" aria-live="polite">
+    Calculating price...
+  </div>
+
+  <div id="zip-error-message" class="zip-widget__status-message zip-widget__error" style="display: none;" role="alert" aria-live="assertive"></div>
+
+  <div id="zip-estimated-price" class="zip-widget__price" style="display: none;" role="status" aria-live="polite">
+    <div class="zip-widget__price-label">Estimated Shipping Price</div>
+    <div class="zip-widget__price-value" id="zip-price-value"></div>
+  </div>
+
+</div>
+
+{{ 'zip-widget.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'zip-widget.js' | asset_url }}" defer></script>
+
+
+{% schema %}
+{
+  "name": "ZIP Cost Estimator",
+  "target": "section",
+  "settings": []
+}
+{% endschema %}
