@@ -1,20 +1,37 @@
+global.appLogs = global.appLogs || [];
+
+function logMessage(msg) {
+  console.log(msg);
+  global.appLogs.push({ timestamp: new Date().toISOString(), message: msg });
+  if (global.appLogs.length > 200) {
+    global.appLogs.shift();
+  }
+}
+
 export async function loader({ request }) {
-  console.log("Incoming request");
+  logMessage("Incoming request");
   try {
     const url = new URL(request.url);
-    console.log("Query:", request.url);
+    logMessage("Query: " + request.url);
 
-    console.log("Beginning processing");
+    logMessage("Beginning processing");
 
     const zip = url.searchParams.get("zip");
     const productId = url.searchParams.get("productId");
     const variantId = url.searchParams.get("variantId");
 
-    console.log(`Request details - ZIP: "${zip}", Product ID: "${productId}", Variant ID: "${variantId}"`);
+    logMessage(`Request details - ZIP: "${zip}", Product ID: "${productId}", Variant ID: "${variantId}"`);
+
+    // Log request headers to inspect signature, forwarding, host, and proxy fields
+    const headers = {};
+    request.headers.forEach((value, key) => {
+      headers[key] = value;
+    });
+    logMessage(`Headers: ${JSON.stringify(headers)}`);
 
     // Handle empty or missing ZIP
     if (!zip) {
-      console.log("Processing failed: ZIP is empty");
+      logMessage("Processing failed: ZIP is empty");
       return Response.json(
         { success: false, error: "ZIP code is required" },
         { status: 400 }
@@ -27,7 +44,7 @@ export async function loader({ request }) {
     // Validation: Only numeric ZIP codes between 3 and 10 digits
     const zipRegex = /^\d{3,10}$/;
     if (!zipRegex.test(cleanZip)) {
-      console.log(`Processing failed: ZIP "${cleanZip}" has non-numeric characters or invalid length`);
+      logMessage(`Processing failed: ZIP "${cleanZip}" has non-numeric characters or invalid length`);
       return Response.json(
         { success: false, error: "Invalid ZIP code. Please enter a numeric ZIP code (3 to 10 digits)." },
         { status: 400 }
@@ -48,8 +65,8 @@ export async function loader({ request }) {
       price = 1799;
     }
 
-    console.log(`Processing completed. Price: ${price}`);
-    console.log("Returning response");
+    logMessage(`Processing completed. Price: ${price}`);
+    logMessage("Returning response");
 
     return Response.json({
       success: true,
@@ -60,8 +77,9 @@ export async function loader({ request }) {
       estimatedPrice: price
     });
   } catch (error) {
-    console.log("Processing failed: unexpected error");
-    console.error(error);
+    logMessage("Processing failed: unexpected error");
+    logMessage(`Error message: ${error.message}`);
+    logMessage(`Error stack: ${error.stack}`);
     return Response.json(
       { success: false, error: "Internal server error" },
       { status: 500 }
