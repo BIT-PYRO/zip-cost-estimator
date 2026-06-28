@@ -54,5 +54,5 @@ url = "https://zip-cost-estimator.onrender.com/api/check-price"
 
 [build]
 include_config_on_deploy = true
-automatically_update_urls_on_dev = true
+automatically_update_urls_on_dev = false
 
